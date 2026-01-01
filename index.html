@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>3D FPS Prototype</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #000; }
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            font-family: Arial, sans-serif;
+            color: #0f0;
+        }
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background-color: transparent;
+            border: 2px solid #0f0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        #crosshair::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            background-color: #0f0;
+            transform: translate(-50%, -50%);
+        }
+        #hud-stats {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 24px;
+        }
+        #ammo-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 24px;
+        }
+        #instructions {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            color: white;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="ui-layer">
+        <div id="crosshair"></div>
+        <div id="hud-stats">Health: <span id="health">100</span></div>
+        <div id="ammo-counter">Ammo: <span id="ammo">30</span> / <span id="reserve">90</span></div>
+        <div id="instructions">
+            <h1>Click to Start</h1>
+            <p>WASD to Move, SPACE to Jump, Mouse to Aim, Click to Shoot</p>
+        </div>
+    </div>
+
+    <!-- Import Map for module resolution if needed, though we use direct imports for now -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
